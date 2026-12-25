@@ -128,3 +128,13 @@ code { font: 13px ui-monospace, monospace; }
 .bookmark { width: 36px; padding: 0; background: transparent; border: none; color: #61786f; }
 .bookmark:hover, .saved-toggle:hover, .saved-toggle[aria-pressed=true] { background: #edf6f1; }
 [aria-pressed=true] svg { fill: var(--green); stroke: var(--green); }
+.pagination { margin-top: 21px; font-size: 14px; color: var(--muted); }
+.pagination button { min-height: 42px; padding: 0 15px; border-radius: 8px; background: white; color: var(--green); border: 1px solid var(--line); font-weight: 600; }
+.pagination button:hover:enabled { background: #eff6f2; }
+.pagination button:disabled { opacity: .56; }
+.message { text-align: center; padding: 42px 15px; background: #f7f9f7; border-radius: 12px; }
+.message h3 { font-size: 22px; margin-top: 10px; }
+.message p { max-width: 440px; margin: 12px auto 18px; color: var(--muted); line-height: 1.5; }
+.empty-icon { color: var(--green); }
+.empty-icon svg { width: 34px; height: 34px; }
+#results-title { scroll-margin-top: 30px; }
