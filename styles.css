@@ -81,3 +81,34 @@ input { border: none; outline: none !important; min-width: 0; flex: 1; font-size
 .company-list { padding: 0; list-style: none; margin: 0; }
 .company-card { border-bottom: 1px solid var(--line); padding: 16px; }
 .footer-inner { font-size: 13px; color: var(--muted); padding: 20px 0; border-top: 1px solid var(--line); }
+.columns, .company-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13% 14% 14% 16%;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 20px;
+}
+.columns { background: #f4f7f5; padding-block: 14px; color: #50645f; font-size: 13px; font-weight: 600; border: 1px solid var(--line); border-radius: 12px 12px 0 0; }
+.company-list { border-inline: 1px solid var(--line); border-radius: 0 0 12px 12px; overflow: hidden; }
+.company-card { font-size: 14px; }
+.company-card:last-child { border-radius: 0 0 12px 12px; }
+.company-card:hover { background: #f9fbf9; }
+.card-head, .company-id { display: flex; align-items: center; gap: 13px; min-width: 0; }
+.card-title { min-width: 0; overflow-wrap: anywhere; }
+h3 { margin: 0; font-size: 16px; font-weight: 620; letter-spacing: -.022em; line-height: 1.35; }
+.former { color: var(--muted); font-size: 13px; margin: 5px 0; }
+.company-id { gap: 5px; color: var(--muted); margin-top: 2px; }
+code { font: 13px ui-monospace, monospace; }
+.copy { display: grid; place-items: center; background: transparent; color: #627771; border: 0; padding: 3px; }
+.copy:hover { color: var(--green); }
+.copy-feedback { font-size: 12px; }
+.card-details { display: contents; }
+.card-details dt { position: absolute; clip-path: inset(50%); }
+.card-details dd { margin: 0; font-variant-numeric: tabular-nums; }
+@media (max-width: 960px) {
+  .columns { display: none; }
+  .company-card { grid-template-columns: 1fr auto; gap: 12px; }
+  .card-details { display: grid; grid-template-columns: repeat(3, 1fr); grid-column: 1/-1; grid-row: 2; margin: 0; gap: 8px; }
+  .card-details dt { position: static; clip-path: none; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+  .company-list { border-radius: 12px; border-top: 1px solid var(--line); }
+}

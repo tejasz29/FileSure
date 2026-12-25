@@ -68,7 +68,7 @@ function renderCompany({ company, match }) {
   }
 
   const badge = element('span', 'status ' + company.status.toLowerCase().replaceAll(' ', '-'), company.status);
-  head.append(symbol, title, badge);
+  head.append(symbol, title);
   const id = element('div', 'company-id');
   const idLabel = element('span', 'visually-hidden', 'CIN ');
   const code = element('code', match === 'cin' || match === 'cin-close' ? 'match' : '', company.company_number);
@@ -98,7 +98,8 @@ function renderCompany({ company, match }) {
   addDetail(details, 'State', company.state);
   addDetail(details, 'Incorporated', dateFormat.format(new Date(company.incorporated)));
   addDetail(details, 'Paid-up capital', '₹' + numberFormat.format(Number(company.paid_up_capital_inr)));
-  card.append(head, id, details);
+  title.append(id);
+  card.append(head, details, badge);
   return card;
 }
 
@@ -147,6 +148,7 @@ function render(tooLong = false) {
   error.textContent = tooLong ? 'Enter ' + MAX_QUERY + ' characters or fewer. Try a short name or one CIN.' : '';
   if (tooLong) input.setAttribute('aria-invalid', 'true');
   else input.removeAttribute('aria-invalid');
+  byId('columns').hidden = !shown.length;
   list.replaceChildren(...shown.map(renderCompany));
   message.hidden = true;
 
