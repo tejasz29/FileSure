@@ -24,7 +24,6 @@ const dateFormat = new Intl.DateTimeFormat('en-IN', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
 });
 const icons = {
-  building: '<path d="M4 15h12M6 15V5l5-2v12m0-8h3v8M8 7v1m0 2v1m5-2v1m0 2v1"/>',
   copy: '<rect x="7" y="6" width="9" height="11" rx="1.5"/><path d="M12 6V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h2"/>',
   search: '<circle cx="8.8" cy="8.8" r="4.9"/><path d="m12.4 12.4 4 4"/>',
 };
@@ -58,7 +57,10 @@ function renderCompany({ company, match }) {
   const card = element('li', 'company-card');
   const head = element('div', 'card-head');
   const symbol = element('span', 'company-symbol');
-  symbol.append(icon('building'));
+  const words = company.name.split(' ');
+  symbol.textContent = words.slice(0, 2).map(word => word[0]).join('');
+  symbol.setAttribute('aria-hidden', 'true');
+  symbol.dataset.tone = words[1].charCodeAt(0) % 5;
   const title = element('div', 'card-title');
   title.append(element('h3', '', company.name));
   if (company.old_name) {

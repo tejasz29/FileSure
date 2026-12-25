@@ -112,3 +112,14 @@ code { font: 13px ui-monospace, monospace; }
   .card-details dt { position: static; clip-path: none; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
   .company-list { border-radius: 12px; border-top: 1px solid var(--line); }
 }
+.company-symbol { width: 42px; height: 42px; flex: none; display: grid; place-items: center; border-radius: 10px; font-size: 15px; font-weight: 650; background: #e2efea; color: #296455; }
+.company-symbol[data-tone="1"] { background: #f9eedc; color: #89551f; }
+.company-symbol[data-tone="2"] { background: #e4edfa; color: #385888; }
+.company-symbol[data-tone="3"] { background: #f0eafa; color: #694992; }
+.company-symbol[data-tone="4"] { background: #fce9e4; color: #934c39; }
+.status { display: inline-flex; justify-self: start; align-items: center; gap: 6px; font-size: 13px; font-weight: 550; padding: 5px 10px; border-radius: 20px; background: #eeebfc; color: #654d9a; }
+.status::before { content: ""; flex: none; height: 6px; width: 6px; background: currentColor; border-radius: 50%; }
+.active { background: #e3f6eb; color: #156c48; }
+.strike-off { background: #fff0ed; color: #ab4037; }
+.under-liquidation { background: #fff4da; color: #855709; }
+.match { background: #fff0bf; color: #493a1d; }
