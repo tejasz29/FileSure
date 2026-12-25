@@ -135,8 +135,9 @@ function render(tooLong = false) {
   const filtered = Boolean(stateSelect.value || statusSelect.value);
   const distinctQuery = query.replace(/\s+/g, ' ');
   heading.textContent = query ? 'Search results' : filtered ? 'Filtered companies' : 'All companies';
-  count.textContent = tooLong ? 'Search needs a shorter query' :
-    numberFormat.format(matches.length) + (matches.length === 1 ? ' company' : ' companies');
+  count.hidden = tooLong;
+  count.textContent = numberFormat.format(matches.length);
+  count.setAttribute('aria-label', matches.length + (matches.length === 1 ? ' company' : ' companies'));
   clearFilters.hidden = !filtered;
   clearInput.hidden = !input.value;
   context.hidden = !query || tooLong;
