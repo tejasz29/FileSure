@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search a sample directory of Indian companies by registered name, former name, or CIN.">
+  <meta name="theme-color" content="#13283a">
+  <title>Company Search · FileSure Take-Home</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#search">Skip to search</a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="./" aria-label="FileSure company search home">
+        <img src="./icon.svg" alt="" width="32" height="32">
+        <span>FileSure<span class="brand-dot">.</span></span>
+      </a>
+      <div class="top-right"><span class="top-divider"></span> Company directory</div>
+      <span class="data-tag"><i></i> Sample dataset</span>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="wrap hero-inner">
+        <div class="art" aria-hidden="true">
+          <div class="art-frame art-frame-back"></div>
+          <div class="art-frame art-frame-mid"></div>
+          <div class="art-frame art-frame-front"><div class="art-mark"></div><div class="art-line"></div><div class="art-line short"></div><div class="art-line last"></div></div>
+          <div class="art-search"></div>
+        </div>
+        <h1 id="title">Company search</h1>
+        <p class="intro">Find an Indian company by its registered name, former name, or Corporate Identification Number (CIN).</p>
+
+        <form id="search" role="search" class="search-form">
+          <label class="visually-hidden" for="query">Company name, former name, or CIN</label>
+          <div class="search-box">
+            <svg class="search-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.3" stroke="currentColor" stroke-width="1.7"/><path d="m15.5 15.5 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <input id="query" name="q" type="text" enterkeyhint="search" placeholder="Company name or CIN" autocomplete="off" spellcheck="false" aria-describedby="query-error" disabled>
+            <button class="clear-input" id="clear-query" type="button" aria-label="Clear search" hidden>×</button>
+            <button class="primary" type="submit" id="submit" disabled>Search</button>
+          </div>
+          <p id="query-error" class="query-error" hidden></p>
+        </form>
+
+        <div class="examples" id="examples">
+          <span>Try a search</span>
+          <button type="button" data-query="Kaveriya Trading" disabled>Kaveriya Trading</button>
+          <button type="button" data-query="Everline Foods" disabled>Everline Foods</button>
+          <button type="button" data-query="U63241UP2023PTC100000" disabled>Example CIN</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="directory wrap" aria-labelledby="results-title">
+      <div class="directory-heading">
+        <div class="result-heading">
+          <h2 id="results-title">All companies</h2>
+          <p id="count" role="status" aria-live="polite" aria-atomic="true">Loading companies…</p>
+        </div>
+        <div class="filters" aria-label="Filter companies">
+          <div class="filter">
+            <label for="state">State</label>
+            <select id="state" disabled><option value="">All states</option></select>
+          </div>
+          <div class="filter">
+            <label for="status">Status</label>
+            <select id="status" disabled><option value="">All statuses</option></select>
+          </div>
+          <button id="reset-filters" class="text-button" type="button" hidden>Clear filters</button>
+        </div>
+      </div>
+      <div id="result-context" class="result-context" hidden></div>
+      <ol id="companies" class="company-list" aria-label="Company results" aria-busy="true"></ol>
+      <section id="message" class="message" hidden></section>
+      <nav id="pagination" class="pagination" aria-label="Results pages" hidden>
+        <span id="range"></span>
+        <div>
+          <button type="button" id="previous" aria-label="Previous page"><span aria-hidden="true">‹</span> Previous</button>
+          <button type="button" id="next" aria-label="Next page">Next <span aria-hidden="true">›</span></button>
+        </div>
+      </nav>
+      <noscript><p class="message">Enable JavaScript to search the company directory.</p></noscript>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>FileSure take-home project</span><span>Fictional company records for demonstration</span></div></footer>
+</body>
+</html>
