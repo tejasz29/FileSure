@@ -83,7 +83,7 @@ input { border: none; outline: none !important; min-width: 0; flex: 1; font-size
 .footer-inner { font-size: 13px; color: var(--muted); padding: 20px 0; border-top: 1px solid var(--line); }
 .columns, .company-card {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 13% 14% 14% 16%;
+  grid-template-columns: minmax(0, 1fr) 12% 13% 13% 16% 32px;
   align-items: center;
   gap: 10px;
   padding-inline: 20px;
@@ -107,7 +107,7 @@ code { font: 13px ui-monospace, monospace; }
 .card-details dd { margin: 0; font-variant-numeric: tabular-nums; }
 @media (max-width: 960px) {
   .columns { display: none; }
-  .company-card { grid-template-columns: 1fr auto; gap: 12px; }
+  .company-card { grid-template-columns: 1fr auto auto; gap: 12px; }
   .card-details { display: grid; grid-template-columns: repeat(3, 1fr); grid-column: 1/-1; grid-row: 2; margin: 0; gap: 8px; }
   .card-details dt { position: static; clip-path: none; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
   .company-list { border-radius: 12px; border-top: 1px solid var(--line); }
@@ -123,3 +123,8 @@ code { font: 13px ui-monospace, monospace; }
 .strike-off { background: #fff0ed; color: #ab4037; }
 .under-liquidation { background: #fff4da; color: #855709; }
 .match { background: #fff0bf; color: #493a1d; }
+.saved-toggle, .bookmark { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: white; color: #405e55; border: 1px solid #d7e2dc; border-radius: 8px; min-height: 40px; padding: 0 12px; font-size: 14px; font-weight: 600; }
+#saved-count { background: #ecf2ef; border-radius: 6px; padding: 2px 6px; font-size: 13px; }
+.bookmark { width: 36px; padding: 0; background: transparent; border: none; color: #61786f; }
+.bookmark:hover, .saved-toggle:hover, .saved-toggle[aria-pressed=true] { background: #edf6f1; }
+[aria-pressed=true] svg { fill: var(--green); stroke: var(--green); }

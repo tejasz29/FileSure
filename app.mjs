@@ -24,6 +24,7 @@ const dateFormat = new Intl.DateTimeFormat('en-IN', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
 });
 const icons = {
+  bookmark: '<path d="M5 3h10a1 1 0 0 1 1 1v13l-6-4-6 4V4a1 1 0 0 1 1-1Z"/>',
   copy: '<rect x="7" y="6" width="9" height="11" rx="1.5"/><path d="M12 6V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h2"/>',
   search: '<circle cx="8.8" cy="8.8" r="4.9"/><path d="m12.4 12.4 4 4"/>',
 };
@@ -46,6 +47,53 @@ function icon(name) {
   template.innerHTML = '<svg width="19" height="19" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + icons[name] + '</svg>';
   return template.content;
 }
+
+const savedToggle = byId('saved');
+savedToggle.prepend(icon('bookmark'));
+let savedOnly = false;
+let saved = new Set();
+try {
+  saved = new Set(JSON.parse(localStorage.getItem('filesure.saved') || '[]'));
+} catch {
+  // Bookmarks still work in memory when storage is unavailable.
+}
+
+function bookmark(company) {
+  const number = company.company_number;
+  const button = element('button', 'bookmark');
+  button.type = 'button';
+  button.append(icon('bookmark'));
+  function update() {
+    button.setAttribute('aria-pressed', String(saved.has(number)));
+    button.title = saved.has(number) ? 'Remove from saved' : 'Save company';
+    button.setAttribute('aria-label', button.title + ' ' + company.name + ' ' + number);
+    byId('saved-count').textContent = saved.size;
+  }
+  update();
+  button.addEventListener('click', () => {
+    if (saved.has(number)) saved.delete(number);
+    else saved.add(number);
+    try {
+      localStorage.setItem('filesure.saved', JSON.stringify([...saved]));
+    } catch {
+      savedToggle.title = 'Saved for this session only';
+    }
+    update();
+    if (savedOnly) {
+      apply();
+      savedToggle.focus();
+    }
+  });
+  return button;
+}
+
+function toggleSaved() {
+  savedOnly = !savedOnly;
+  savedToggle.setAttribute('aria-pressed', String(savedOnly));
+  apply();
+}
+
+savedToggle.addEventListener('click', toggleSaved);
 
 function addDetail(details, label, value) {
   const pair = element('div');
@@ -101,7 +149,7 @@ function renderCompany({ company, match }) {
   addDetail(details, 'Incorporated', dateFormat.format(new Date(company.incorporated)));
   addDetail(details, 'Paid-up capital', '₹' + numberFormat.format(Number(company.paid_up_capital_inr)));
   title.append(id);
-  card.append(head, details, badge);
+  card.append(head, details, badge, bookmark(company));
   return card;
 }
 
@@ -137,7 +185,7 @@ function render(tooLong = false) {
   const shown = matches.slice(offset, offset + PAGE_SIZE);
   const filtered = Boolean(stateSelect.value || statusSelect.value);
   const distinctQuery = query.replace(/\s+/g, ' ');
-  heading.textContent = query ? 'Search results' : filtered ? 'Filtered companies' : 'All companies';
+  heading.textContent = savedOnly ? 'Saved companies' : query ? 'Search results' : filtered ? 'Filtered companies' : 'All companies';
   count.hidden = tooLong;
   count.textContent = numberFormat.format(matches.length);
   count.setAttribute('aria-label', matches.length + (matches.length === 1 ? ' company' : ' companies'));
@@ -158,6 +206,10 @@ function render(tooLong = false) {
     showMessage('Shorten your search', 'Keep the distinctive part of the company name, or paste a single CIN.', [
       action('Edit search', () => { input.focus(); input.select(); }, true),
     ]);
+  } else if (savedOnly && !matches.length) {
+    showMessage(saved.size ? 'No saved companies match' : 'No saved companies yet',
+      saved.size ? 'Change your search or filters to see more saved companies.' : 'Use the bookmark beside a company to keep it here.',
+      [action('Browse directory', toggleSaved, true)]);
   } else if (!matches.length) {
     const unfiltered = filtered && search(index, { query }).length;
     if (unfiltered) {
@@ -192,7 +244,8 @@ function syncUrl() {
 function apply() {
   query = input.value.trim();
   page = 1;
-  matches = search(index, { query, state: stateSelect.value, status: statusSelect.value });
+  const pool = savedOnly ? index.filter(entry => saved.has(entry.number)) : index;
+  matches = search(pool, { query, state: stateSelect.value, status: statusSelect.value });
   syncUrl();
   render(query.length > MAX_QUERY);
 }
@@ -217,6 +270,9 @@ async function load() {
     if (!response.ok) throw new Error('Dataset unavailable.');
     const companies = readCompanies(await response.text());
     index = createIndex(companies);
+    saved = new Set(index.filter(entry => saved.has(entry.number)).map(entry => entry.number));
+    byId('saved-count').textContent = saved.size;
+    savedToggle.disabled = false;
     addOptions(stateSelect, companies.map(company => company.state));
     addOptions(statusSelect, companies.map(company => company.status));
     const params = new URLSearchParams(window.location.search);

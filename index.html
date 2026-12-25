@@ -18,6 +18,9 @@
         <img src="./icon.svg" alt="" width="32" height="32">
         <span>FileSure</span>
       </a>
+      <button type="button" class="saved-toggle" id="saved" aria-pressed="false" disabled>
+        <span>Saved</span><span id="saved-count">0</span>
+      </button>
     </div>
   </header>
   <main>
@@ -69,7 +72,7 @@
       </div>
       <div id="result-context" class="result-context" hidden></div>
       <div id="columns" class="columns" aria-hidden="true" hidden>
-        <span>Company / CIN</span><span>State</span><span>Incorporated</span><span>Paid-up capital</span><span>Status</span>
+        <span>Company / CIN</span><span>State</span><span>Incorporated</span><span>Paid-up capital</span><span>Status</span><span></span>
       </div>
       <ol id="companies" class="company-list" aria-label="Company results" aria-busy="true"></ol>
       <section id="message" class="message" hidden></section>
