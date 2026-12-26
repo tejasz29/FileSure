@@ -1,6 +1,6 @@
 # Company search
 
-[Open the live demo](https://filesure-company-search-tejasz29.brainyraven65536.chatgpt.site)
+[Open the live demo](https://tejasz29.github.io/FileSure/)
 
 A responsive directory for the 600 fictional companies in the FileSure take-home dataset. Search by registered name, former name or CIN, then narrow the results by state and company status.
 
