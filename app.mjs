@@ -108,7 +108,7 @@ function renderCompany({ company, match }) {
   const words = company.name.split(' ');
   symbol.textContent = words.slice(0, 2).map(word => word[0]).join('');
   symbol.setAttribute('aria-hidden', 'true');
-  symbol.dataset.tone = words[1].charCodeAt(0) % 5;
+  symbol.dataset.tone = (words[1] || words[0]).charCodeAt(0) % 5;
   const title = element('div', 'card-title');
   title.append(element('h3', '', company.name));
   if (company.old_name) {
@@ -241,7 +241,9 @@ function syncUrl() {
   if (url.href !== window.location.href) history.replaceState(null, '', url);
 }
 
+let searchTimer;
 function apply() {
+  clearTimeout(searchTimer);
   query = input.value.trim();
   page = 1;
   const pool = savedOnly ? index.filter(entry => saved.has(entry.number)) : index;
@@ -300,7 +302,9 @@ form.addEventListener('submit', event => {
 });
 input.addEventListener('input', () => {
   clearInput.hidden = !input.value;
+  clearTimeout(searchTimer);
   if (!input.value || input.value.trim().length > MAX_QUERY || !error.hidden) apply();
+  else searchTimer = setTimeout(apply, 220);
 });
 input.addEventListener('keydown', event => {
   if (event.key === 'Escape' && input.value) clearQuery();
